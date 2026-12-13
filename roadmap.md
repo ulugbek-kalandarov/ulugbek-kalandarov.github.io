@@ -30,3 +30,8 @@
 - [x] Viewer opening, closing and gallery crossfades
 - [x] Contact focus borders, sending spinner and success check
 - [x] Button feedback and desktop/mobile/reduced-motion verification
+
+# Palette
+- [x] Apply exact dark/light tokens and color-only treatments
+- [x] Follow system theme, retain saved choice and prevent flash
+- [x] Verify sections and contrast in both themes on desktop/mobile

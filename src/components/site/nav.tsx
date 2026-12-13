@@ -71,7 +71,7 @@ export function SiteNav() {
     <header
       ref={header}
       className={`fixed inset-x-0 top-0 z-50 ${
-        scrolled ? "border-b border-border bg-background" : "border-b border-transparent"
+        scrolled ? "border-b border-border bg-background/80 backdrop-blur-md" : "border-b border-transparent"
       }`}
     >
       <div ref={progress} aria-hidden="true" className="scroll-progress absolute inset-x-0 top-0 h-0.5 bg-primary" />
@@ -128,7 +128,7 @@ export function SiteNav() {
       </nav>
 
       {open ? (
-        <div className="border-t border-border bg-background px-5 pb-5 lg:hidden">
+        <div className="border-t border-border bg-elevated px-5 pb-5 lg:hidden">
           <ul className="flex flex-col">
             {[...LINKS, { href: "#contact", label: t.nav.cta }].map((l) => (
               <li key={l.label}>

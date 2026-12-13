@@ -64,7 +64,7 @@ export function BrandStrip() {
           <div className="brand-track flex w-max">
             {[0, 1].map((copy) => (
               <ul key={copy} aria-hidden={copy === 1 ? true : undefined} className={`flex shrink-0 items-center gap-10 pr-10 ${copy === 1 ? "brand-copy" : "brand-original"}`}>
-                {EVENTS.map((name) => <li key={name} className="whitespace-nowrap text-sm font-medium text-muted-foreground">{name}</li>)}
+                {EVENTS.map((name) => <li key={name} className="whitespace-nowrap text-sm font-medium text-muted-foreground hover:text-foreground">{name}</li>)}
               </ul>
             ))}
           </div>

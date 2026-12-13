@@ -75,7 +75,7 @@ function Index() {
         {/* HERO */}
         <section id="hero" className="px-5 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-16">
-            <Reveal className="hero-photo mx-auto w-full max-w-[280px] lg:mx-0 lg:max-w-none">
+            <Reveal className="hero-photo hero-photo-glow mx-auto w-full max-w-[280px] lg:mx-0 lg:max-w-none">
               <div data-parallax className="hero-parallax relative aspect-square overflow-hidden rounded-lg border border-border bg-surface">
                 <img
                   src={headshot.url}
@@ -108,7 +108,7 @@ function Index() {
                 </a>
                 <a
                   href="#results"
-                  className="rounded-[6px] border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-link"
+                  className="rounded-[6px] border border-primary bg-transparent px-6 py-3 text-sm font-semibold text-link transition-colors hover:bg-primary hover:text-primary-foreground"
                 >
                   {t.hero.ctaWork}
                 </a>
@@ -117,7 +117,7 @@ function Index() {
                   onClick={() => trackEvent("cv_download", lang)}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-[6px] border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-link"
+                  className="inline-flex items-center gap-2 rounded-[6px] border border-primary bg-transparent px-6 py-3 text-sm font-semibold text-link transition-colors hover:bg-primary hover:text-primary-foreground"
                 >
                   <Download className="size-4" aria-hidden="true" />
                   {t.hero.ctaCv}
@@ -171,7 +171,7 @@ function Index() {
                     key={i}
                     className="pointer-light-box rounded-lg border border-border bg-card p-5"
                   >
-                    <dd className="font-display text-2xl font-semibold sm:text-3xl"><CountUp value={s.value} /></dd>
+                    <dd className="font-display text-2xl font-semibold text-link sm:text-3xl"><CountUp value={s.value} /></dd>
                     <dt className="mt-1.5 text-xs font-medium text-muted-foreground">
                       {s.label}
                     </dt>
@@ -233,7 +233,7 @@ function Index() {
                     onClick={() => trackEvent("case_study_download", lang)}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-6 inline-flex items-center gap-2 rounded-[6px] bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-deep"
+                    className="mt-6 inline-flex items-center gap-2 rounded-[6px] border border-primary bg-transparent px-6 py-3 text-sm font-semibold text-link transition-colors hover:bg-primary hover:text-primary-foreground"
                   >
                     <Download className="size-4" aria-hidden="true" />
                     {t.results.caseStudy.button}
@@ -309,7 +309,7 @@ function Index() {
             </ExperienceTimeline>
 
             <Reveal className="mt-2">
-              <p className="text-xs text-muted-foreground/80">
+              <p className="text-xs text-muted-foreground">
                 {t.experience.asiaBallers}
               </p>
             </Reveal>
@@ -327,7 +327,7 @@ function Index() {
                 {t.skills.items.map((s, i) => (
                   <li
                     key={i}
-                    className="rounded-[6px] border border-border bg-card px-4 py-2 text-sm font-medium text-foreground"
+                    className="rounded-[6px] border border-border bg-accent px-4 py-2 text-sm font-medium text-link"
                   >
                     {s}
                   </li>
@@ -348,7 +348,7 @@ function Index() {
         <Contact />
       </main>
 
-      <footer className="border-t border-border bg-surface py-8">
+      <footer className="border-t border-border bg-background py-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between md:px-8">
           <p>© {new Date().getFullYear()} Ulugbek Kalandarov</p>
           <div className="flex gap-5">

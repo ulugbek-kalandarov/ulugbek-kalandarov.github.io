@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { initializeAnalytics } from "../lib/analytics";
 import { getAnalyticsMeasurementId } from "../lib/analytics.functions";
+import { themeBootstrap } from "../lib/theme";
 
 function NotFoundComponent() {
   return (
@@ -124,8 +125,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html:
-              "try{var t=localStorage.getItem('theme');document.documentElement.classList.toggle('dark',t!=='light')}catch(e){}",
+            __html: themeBootstrap,
           }}
         />
         <HeadContent />

@@ -61,7 +61,7 @@ export function Contact() {
   };
 
   const field =
-    "contact-field w-full rounded-md border border-input bg-card px-3.5 py-2.5 text-sm text-foreground outline-none placeholder:text-muted-foreground";
+    "contact-field w-full rounded-md border border-input bg-elevated px-3.5 py-2.5 text-sm text-foreground outline-none placeholder:text-muted-foreground";
   const label = "mb-1.5 block text-xs font-semibold text-muted-foreground";
 
   return (
