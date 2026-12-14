@@ -35,3 +35,9 @@
 - [x] Apply exact dark/light tokens and color-only treatments
 - [x] Follow system theme, retain saved choice and prevent flash
 - [x] Verify sections and contrast in both themes on desktop/mobile
+
+# High-end visual additions
+- [x] Add theme-aware hero and contact background images with readable overlays
+- [x] Add localized How I Scale steps and marketing statement
+- [x] Add the Results fluted-glass band and glass contact form
+- [x] Verify desktop/mobile, both themes, all languages, loading behavior and reduced motion

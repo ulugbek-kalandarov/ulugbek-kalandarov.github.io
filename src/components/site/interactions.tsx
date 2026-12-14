@@ -117,7 +117,7 @@ export function BackToTop() {
   if (!visible) return null;
   return <Button size="icon" className="fixed bottom-5 right-5 z-40 size-11 border border-border bg-primary text-primary-foreground shadow-none hover:bg-primary-deep" aria-label={t.misc.backToTop} title={t.misc.backToTop} onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" })}><ArrowUp /></Button>;
 }
-const ITEM_SELECTOR = "#services article, #results dl > div, .experience-timeline > li, .gallery-shot, [data-skills] > li";
+const ITEM_SELECTOR = "#services article, #scaling [data-scale-step], #results dl > div, .experience-timeline > li, .gallery-shot, [data-skills] > li";
 
 /** Reveals each section's label/heading, then its items, once on first view. */
 export function SectionReveals() {

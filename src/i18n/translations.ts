@@ -62,6 +62,32 @@ export const translations = {
         },
       ],
     },
+    scaling: {
+      headingPrefix: "How I ",
+      headingAccent: "Scale",
+      steps: [
+        {
+          number: "01",
+          title: "Breakpoint Diagnosis",
+          body: "Audit the funnel to find where results break, whether audience, creative, landing page, or tracking.",
+        },
+        {
+          number: "02",
+          title: "Strategy & Execution",
+          body: "Set clear goals and KPIs, then build and launch Meta campaigns with structured testing.",
+        },
+        {
+          number: "03",
+          title: "Performance Scaling",
+          body: "Shift budget to winning ads and audiences, report results clearly, and keep optimizing.",
+        },
+      ],
+    },
+    statement: {
+      prefix: "It's all ",
+      accent: "marketing",
+      suffix: "",
+    },
     results: {
       eyebrow: "Proof",
       heading: "Real campaign performance",
@@ -240,6 +266,32 @@ export const translations = {
         },
       ],
     },
+    scaling: {
+      headingPrefix: "성과를 ",
+      headingAccent: "확장하는 방법",
+      steps: [
+        {
+          number: "01",
+          title: "병목 진단",
+          body: "오디언스, 크리에이티브, 랜딩 페이지, 트래킹 중 성과가 끊기는 지점을 찾기 위해 퍼널을 진단합니다.",
+        },
+        {
+          number: "02",
+          title: "전략 및 실행",
+          body: "명확한 목표와 KPI를 설정하고, 구조화된 테스트를 통해 Meta 캠페인을 구축하고 집행합니다.",
+        },
+        {
+          number: "03",
+          title: "성과 확장",
+          body: "성과가 좋은 광고와 오디언스에 예산을 재배분하고, 결과를 명확하게 보고하며 지속적으로 최적화합니다.",
+        },
+      ],
+    },
+    statement: {
+      prefix: "모든 것은 ",
+      accent: "마케팅",
+      suffix: "입니다",
+    },
     results: {
       eyebrow: "검증된 성과",
       heading: "실제 캠페인 성과",
@@ -417,6 +469,32 @@ export const translations = {
           body: "Ma’lumotlarga asoslangan optimallashtirish, byudjetni taqsimlash va qaror qabul qiluvchilar oson tushunadigan natijalar hisobotlari.",
         },
       ],
+    },
+    scaling: {
+      headingPrefix: "Natijalarni ",
+      headingAccent: "kengaytirish usulim",
+      steps: [
+        {
+          number: "01",
+          title: "Voronka diagnostikasi",
+          body: "Auditoriya, kreativ, lending sahifasi yoki kuzatuv tizimida natijalar qayerda izdan chiqqanini aniqlash uchun voronkani tahlil qilaman.",
+        },
+        {
+          number: "02",
+          title: "Strategiya va ijro",
+          body: "Aniq maqsadlar va KPIlarni belgilayman, so‘ng tizimli testlar bilan Meta kampaniyalarini quraman va ishga tushiraman.",
+        },
+        {
+          number: "03",
+          title: "Natijalarni masshtablash",
+          body: "Byudjetni muvaffaqiyatli reklama va auditoriyalarga yo‘naltiraman, natijalar haqida aniq hisobot beraman va optimallashtirishni davom ettiraman.",
+        },
+      ],
+    },
+    statement: {
+      prefix: "Hammasi ",
+      accent: "marketing",
+      suffix: "",
     },
     results: {
       eyebrow: "Dalillar",

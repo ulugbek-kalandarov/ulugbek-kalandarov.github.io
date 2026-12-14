@@ -7,6 +7,7 @@
 @theme {
   --font-display: "Source Serif 4", Georgia, serif;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-accent: "Instrument Serif", Georgia, serif;
 }
 
 /*
@@ -102,6 +103,10 @@
   --page-glow-primary: var(--primary);
   --page-glow-secondary: var(--ink);
   --hero-glow: color-mix(in srgb, var(--primary) 9%, transparent);
+  --fluted-stripe: color-mix(in srgb, var(--primary-foreground) 3.5%, transparent);
+  --fluted-border: color-mix(in srgb, var(--primary) 8%, transparent);
+  --fluted-glow: color-mix(in srgb, var(--primary) 6%, transparent);
+  --contact-glass-shadow: 0 16px 40px color-mix(in srgb, var(--ink) 10%, transparent);
   --azure-shadow: 0 4px 16px color-mix(in srgb, var(--primary) 12%, transparent);
   --button-overlay: var(--primary-deep);
   --chart-1: var(--primary);
@@ -135,6 +140,9 @@
   --destructive: #FF8A80;
   --border: #1C2545;
   --hero-glow: color-mix(in srgb, var(--primary) 30%, transparent);
+  --fluted-border: color-mix(in srgb, var(--primary-foreground) 8%, transparent);
+  --fluted-glow: color-mix(in srgb, var(--primary) 15%, transparent);
+  --contact-glass-shadow: 0 16px 40px color-mix(in srgb, var(--ink) 28%, transparent);
   --card-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
   --secondary-foreground: var(--foreground);
@@ -159,6 +167,7 @@
 html:lang(ko) {
   --font-display: "Noto Serif KR", serif;
   --font-sans: "Noto Sans KR", sans-serif;
+  --font-accent: "Noto Serif KR", serif;
 }
 
 @layer base {
@@ -365,4 +374,38 @@ summary::-webkit-details-marker { display: none; }
 .contact-field:focus-visible { border-color: var(--ring); outline: 2px solid var(--ring); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
   .service-interaction:hover, .experience-timeline > li:hover, [data-skills] > li:hover { border-color: var(--primary); box-shadow: var(--azure-shadow); }
+}
+
+/* Theme-aware section imagery stays decorative and never affects document flow. */
+.hero-visual, .contact-visual { position: relative; isolation: isolate; overflow: hidden; }
+.section-background { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.section-background-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.theme-visual-dark { display: none; }
+.dark .theme-visual-dark { display: block; }
+.dark .theme-visual-light { display: none; }
+.hero-background-image { object-position: center top; }
+.hero-background-overlay { position: absolute; inset: 0; background: linear-gradient(270deg, color-mix(in srgb, var(--background) 85%, transparent) 0%, transparent 100%); }
+.results-stats-stage { position: relative; }
+.results-fluted-band {
+  position: absolute;
+  inset: -16px 0 40px;
+  border-top: 1px solid var(--fluted-border);
+  border-bottom: 1px solid var(--fluted-border);
+  background-image:
+    radial-gradient(ellipse at center, var(--fluted-glow) 0%, transparent 70%),
+    repeating-linear-gradient(90deg, var(--fluted-stripe) 0 24px, transparent 24px 48px);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+.statement-line h2 { font-size: clamp(2.25rem, 6vw, 4.5rem); }
+.contact-glass-card {
+  background-color: color-mix(in srgb, var(--card) 70%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--contact-glass-shadow);
+}
+@media (min-width: 1024px) {
+  .hero-background-image { transform: scaleX(-1); }
+}
+@media (max-width: 767px) {
+  .hero-background-overlay { background: linear-gradient(0deg, color-mix(in srgb, var(--background) 90%, transparent) 0%, transparent 100%); }
 }

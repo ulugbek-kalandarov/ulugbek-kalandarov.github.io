@@ -6,6 +6,8 @@ import { useLanguage } from "@/i18n/provider";
 import { translations } from "@/i18n/translations";
 import { englishProjectType, fillText } from "@/i18n/language";
 import { trackEvent } from "@/lib/analytics";
+import contactDark from "@/assets/contact-dark.webp.asset.json";
+import contactLight from "@/assets/contact-light.webp.asset.json";
 
 const EMAIL = "kbulugbek@gmail.com";
 const WEB3FORMS_KEY = "3c6dbbaf-5947-469b-91bf-793165cbcf30";
@@ -65,8 +67,30 @@ export function Contact() {
   const label = "mb-1.5 block text-xs font-semibold text-muted-foreground";
 
   return (
-    <section id="contact" className="border-t border-border py-20 md:py-28">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 md:px-8 lg:grid-cols-[0.9fr_1.1fr]">
+    <section id="contact" className="contact-visual border-t border-border py-20 md:py-28">
+      <div className="section-background" aria-hidden="true">
+        <img
+          src={contactLight.url}
+          alt=""
+          aria-hidden="true"
+          width={1920}
+          height={1120}
+          loading="lazy"
+          decoding="async"
+          className="section-background-image theme-visual-light"
+        />
+        <img
+          src={contactDark.url}
+          alt=""
+          aria-hidden="true"
+          width={1920}
+          height={1120}
+          loading="lazy"
+          decoding="async"
+          className="section-background-image theme-visual-dark"
+        />
+      </div>
+      <div className="relative z-10 mx-auto grid max-w-6xl gap-12 px-5 md:px-8 lg:grid-cols-[0.9fr_1.1fr]">
         <Reveal>
           <p className="eyebrow">{t.contact.eyebrow}</p>
           <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">{t.contact.heading}</h2>
@@ -110,7 +134,7 @@ export function Contact() {
 
         <Reveal delay={90}>
           {status === "sent" ? (
-            <div className="rounded-lg border border-border bg-card p-6 sm:p-8">
+            <div className="contact-glass-card rounded-lg border border-border p-6 sm:p-8">
               <svg className="success-check h-6 w-6 text-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path className="check-short" d="M4 12l5 5" /><path className="check-long" d="M9 17L20 6" /></svg>
               <h3
                 ref={headingRef}
@@ -140,7 +164,7 @@ export function Contact() {
           ) : (
             <form
               onSubmit={onSubmit}
-              className="rounded-lg border border-border bg-card p-6 sm:p-8"
+              className="contact-glass-card rounded-lg border border-border p-6 sm:p-8"
             >
               <input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} tabIndex={-1} autoComplete="off" aria-hidden="true" />
               <div className="grid gap-5 sm:grid-cols-2">

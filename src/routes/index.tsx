@@ -14,6 +14,8 @@ import { translations } from "@/i18n/translations";
 import { resolveLanguage } from "@/i18n/language";
 import { LanguageProvider, useLanguage } from "@/i18n/provider";
 import headshot from "@/assets/headshot.jpg.asset.json";
+import heroDark from "@/assets/hero-dark.webp.asset.json";
+import heroLight from "@/assets/hero-light.webp.asset.json";
 import campaignsRecords from "@/assets/campaigns-records.png.asset.json";
 import { trackEvent } from "@/lib/analytics";
 
@@ -73,8 +75,33 @@ function Index() {
 
       <main>
         {/* HERO */}
-        <section id="hero" className="px-5 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-16">
+        <section id="hero" className="hero-visual px-5 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
+          <div className="section-background" aria-hidden="true">
+            <img
+              src={heroLight.url}
+              alt=""
+              aria-hidden="true"
+              width={1920}
+              height={1120}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="section-background-image hero-background-image theme-visual-light"
+            />
+            <img
+              src={heroDark.url}
+              alt=""
+              aria-hidden="true"
+              width={1920}
+              height={1120}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="section-background-image hero-background-image theme-visual-dark"
+            />
+            <div className="hero-background-overlay" />
+          </div>
+          <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-16">
             <Reveal className="hero-photo hero-photo-glow mx-auto w-full max-w-[280px] lg:mx-0 lg:max-w-none">
               <div data-parallax className="hero-parallax relative aspect-square overflow-hidden rounded-lg border border-border bg-surface">
                 <img
@@ -153,6 +180,30 @@ function Index() {
           </div>
         </section>
 
+        {/* HOW I SCALE */}
+        <section id="scaling" className="border-t border-border py-20 md:py-28">
+          <div className="mx-auto max-w-6xl px-5 md:px-8">
+            <Reveal>
+              <h2 className="font-sans text-3xl font-semibold sm:text-4xl">
+                {t.scaling.headingPrefix}<span className="font-accent font-normal italic">{t.scaling.headingAccent}</span><span className="text-link">.</span>
+              </h2>
+            </Reveal>
+            <div className="mt-12 grid md:grid-cols-3">
+              {t.scaling.steps.map((step) => (
+                <article
+                  key={step.number}
+                  data-scale-step
+                  className="border-t border-border py-8 first:border-t-0 md:border-l md:px-8 md:py-0 md:first:border-l-0 md:first:pl-0 md:last:pr-0"
+                >
+                  <span className="text-sm font-semibold text-link">{step.number}</span>
+                  <h3 className="mt-4 text-xl font-semibold">{step.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* RESULTS */}
         <section id="results" className="border-t border-border py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-5 md:px-8">
@@ -164,8 +215,9 @@ function Index() {
               </p>
             </Reveal>
 
-            <Reveal delay={40} className="mt-10">
-              <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            <Reveal delay={40} className="results-stats-stage mt-10">
+              <div className="results-fluted-band" aria-hidden="true" />
+              <dl className="relative z-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                 {STATS.map((s, i) => (
                   <div
                     key={i}
@@ -178,7 +230,7 @@ function Index() {
                   </div>
                 ))}
               </dl>
-              <p className="mt-3 text-xs text-muted-foreground">{t.results.statsNote}</p>
+              <p className="relative z-10 mt-3 text-xs text-muted-foreground">{t.results.statsNote}</p>
             </Reveal>
 
             <Reveal delay={80} className="mt-10">
@@ -343,6 +395,15 @@ function Index() {
               </p>
             </Reveal>
           </div>
+        </section>
+
+        {/* STATEMENT */}
+        <section className="statement-line border-t border-border">
+          <Reveal className="mx-auto max-w-6xl px-5 py-24 text-center md:px-8 md:py-32">
+            <h2 className="font-sans font-semibold leading-tight">
+              {t.statement.prefix}<span className="font-accent font-normal italic">{t.statement.accent}</span>{t.statement.suffix}<span className="text-link">.</span>
+            </h2>
+          </Reveal>
         </section>
 
         <Contact />
