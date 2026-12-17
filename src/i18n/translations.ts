@@ -83,11 +83,6 @@ export const translations = {
         },
       ],
     },
-    statement: {
-      prefix: "It's all ",
-      accent: "marketing",
-      suffix: "",
-    },
     results: {
       eyebrow: "Proof",
       heading: "Real campaign performance",
@@ -95,13 +90,22 @@ export const translations = {
       stats: ["Event participants", "Universities reached", "Cost per link click", "Ad spend per participant"],
       statsNote: "UAC Startup Sprint · $103 total ad spend",
       windowLabel: "adsmanager.facebook.com — Campaign performance",
-      screenshotAlt: "Meta Ads Manager campaign performance dashboard showing campaign results",
       caption:
         "Meta (Facebook & Instagram) — traffic campaigns recruiting participants for a university startup event: audience targeting, budget management and performance monitoring.",
-      enlarge: "Click to enlarge",
-      enlargeAria: "Enlarge Meta Ads campaign performance screenshot",
-      viewerAria: "Meta Ads campaign performance screenshot",
-      closeViewer: "Close enlarged screenshot",
+      snapshot: {
+        label: "Campaign Snapshot",
+        badge: "Meta Ads · Traffic",
+        kpis: ["Impressions", "Link clicks", "Link CTR", "CPM"],
+        table: {
+          campaign: "Campaign",
+          spend: "Spend",
+          linkClicks: "Link clicks",
+          costPerClick: "Cost per click",
+          impressions: "Impressions",
+          total: "Total",
+        },
+        footnote: "Source: Meta Ads Manager. CTR and CPM calculated from reported totals.",
+      },
       caseStudy: {
         eyebrow: "Case Study",
         title: "Meta Ads Campaign — Full Breakdown",
@@ -287,11 +291,6 @@ export const translations = {
         },
       ],
     },
-    statement: {
-      prefix: "모든 것은 ",
-      accent: "마케팅",
-      suffix: "입니다",
-    },
     results: {
       eyebrow: "검증된 성과",
       heading: "실제 캠페인 성과",
@@ -299,13 +298,22 @@ export const translations = {
       stats: ["행사 참가자", "도달한 대학", "링크 클릭당 비용", "참가자 1인당 광고비"],
       statsNote: "UAC Startup Sprint · 총 광고비 $103",
       windowLabel: "adsmanager.facebook.com — 캠페인 성과",
-      screenshotAlt: "캠페인 결과를 보여주는 Meta 광고 관리자 성과 대시보드",
       caption:
         "Meta (Facebook 및 Instagram): 대학 스타트업 행사 참가자 모집을 위한 트래픽 캠페인. 오디언스 타겟팅, 예산 관리, 성과 모니터링.",
-      enlarge: "클릭하여 확대",
-      enlargeAria: "Meta 광고 캠페인 성과 스크린샷 확대",
-      viewerAria: "Meta 광고 캠페인 성과 스크린샷",
-      closeViewer: "확대된 스크린샷 닫기",
+      snapshot: {
+        label: "캠페인 스냅샷",
+        badge: "Meta Ads · 트래픽",
+        kpis: ["노출수", "링크 클릭", "링크 CTR", "CPM"],
+        table: {
+          campaign: "캠페인",
+          spend: "광고비",
+          linkClicks: "링크 클릭",
+          costPerClick: "클릭당 비용",
+          impressions: "노출수",
+          total: "합계",
+        },
+        footnote: "출처: Meta 광고 관리자. CTR과 CPM은 보고된 합계를 바탕으로 계산했습니다.",
+      },
       caseStudy: {
         eyebrow: "케이스 스터디",
         title: "Meta 광고 캠페인 상세 분석",
@@ -491,11 +499,6 @@ export const translations = {
         },
       ],
     },
-    statement: {
-      prefix: "Hammasi ",
-      accent: "marketing",
-      suffix: "",
-    },
     results: {
       eyebrow: "Dalillar",
       heading: "Real kampaniya natijalari",
@@ -503,13 +506,22 @@ export const translations = {
       stats: ["Tadbir ishtirokchilari", "Qamrab olingan universitetlar", "Bir havola bosilishi narxi", "Bir ishtirokchiga reklama xarajati"],
       statsNote: "UAC Startup Sprint · Jami reklama xarajati $103",
       windowLabel: "adsmanager.facebook.com — Kampaniya natijalari",
-      screenshotAlt: "Kampaniya natijalarini ko‘rsatuvchi Meta Ads Manager boshqaruv paneli",
       caption:
         "Meta (Facebook va Instagram): universitet startap tadbiri uchun ishtirokchilarni jalb qilishga qaratilgan trafik kampaniyalari. Auditoriyani targetlash, byudjetni boshqarish va natijalarni kuzatish.",
-      enlarge: "Kattalashtirish uchun bosing",
-      enlargeAria: "Meta Ads kampaniya natijalari skrinshotini kattalashtirish",
-      viewerAria: "Meta Ads kampaniya natijalari skrinshoti",
-      closeViewer: "Kattalashtirilgan skrinshotni yopish",
+      snapshot: {
+        label: "Kampaniya ko‘rinishi",
+        badge: "Meta Ads · Trafik",
+        kpis: ["Ko‘rsatishlar", "Havola bosishlari", "Havola CTR", "CPM"],
+        table: {
+          campaign: "Kampaniya",
+          spend: "Xarajat",
+          linkClicks: "Havola bosishlari",
+          costPerClick: "Bosish narxi",
+          impressions: "Ko‘rsatishlar",
+          total: "Jami",
+        },
+        footnote: "Manba: Meta Ads Manager. CTR va CPM ko‘rsatilgan jami natijalar asosida hisoblangan.",
+      },
       caseStudy: {
         eyebrow: "Keys tahlili",
         title: "Meta Ads kampaniyasi: to‘liq tahlil",

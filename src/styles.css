@@ -397,7 +397,6 @@ summary::-webkit-details-marker { display: none; }
   backdrop-filter: blur(12px);
   pointer-events: none;
 }
-.statement-line h2 { font-size: clamp(2.25rem, 6vw, 4.5rem); }
 .contact-glass-card {
   background-color: color-mix(in srgb, var(--card) 70%, transparent);
   backdrop-filter: blur(16px);

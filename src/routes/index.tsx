@@ -1,14 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
-import { BarChart3, Download, Globe2, LineChart, Users, X, ZoomIn } from "lucide-react";
+import { BarChart3, Download, Globe2, LineChart, Users } from "lucide-react";
 
 import { SiteNav } from "@/components/site/nav";
 import { Reveal } from "@/components/site/reveal";
 import { Gallery } from "@/components/site/gallery";
 import { Contact } from "@/components/site/contact";
 import { PageBackground } from "@/components/site/page-background";
-import { Button } from "@/components/ui/button";
-import { PointerLights, useViewerTransition } from "@/components/site/interaction-details";
+import { CampaignSnapshot } from "@/components/site/campaign-snapshot";
+import { PointerLights } from "@/components/site/interaction-details";
 import { BackToTop, BrandStrip, CountUp, ExperienceTimeline, HeroParallax, SectionReveals } from "@/components/site/interactions";
 import { translations } from "@/i18n/translations";
 import { resolveLanguage } from "@/i18n/language";
@@ -16,7 +15,6 @@ import { LanguageProvider, useLanguage } from "@/i18n/provider";
 import headshot from "@/assets/headshot.jpg.asset.json";
 import heroDark from "@/assets/hero-dark.webp.asset.json";
 import heroLight from "@/assets/hero-light.webp.asset.json";
-import campaignsRecords from "@/assets/campaigns-records.png.asset.json";
 import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/")({
@@ -49,24 +47,6 @@ function Index() {
   const { t, lang } = useLanguage();
   const SERVICES = t.services.items.map((item, i) => ({ ...item, icon: SERVICE_ICONS[i] ?? BarChart3 }));
   const STATS = t.results.stats.map((label, i) => ({ label, value: STAT_VALUES[i] ?? "" }));
-  const resultsViewer = useViewerTransition();
-  const resultsDialog = useRef<HTMLDialogElement>(null);
-  const isResultsOpen = resultsViewer.visible;
-
-  useEffect(() => {
-    if (!isResultsOpen) return;
-
-    const viewer = resultsDialog.current;
-    if (!viewer) return;
-    viewer.showModal();
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      viewer.close();
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [isResultsOpen]);
 
   return (
     <div id="top" className="portfolio-page min-h-screen bg-background">
@@ -236,42 +216,9 @@ function Index() {
             <Reveal delay={80} className="mt-10">
               <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(260px,2fr)] lg:gap-10">
                 <div className="min-w-0 w-full max-w-[680px]">
-                  <figure className="overflow-hidden rounded-lg border border-border bg-card">
-                    <div className="flex items-center gap-2 border-b border-border bg-surface px-4 py-3">
-                      <span className="size-2.5 rounded-full bg-border" />
-                      <span className="size-2.5 rounded-full bg-border" />
-                      <span className="size-2.5 rounded-full bg-border" />
-                      <span className="ml-3 truncate text-xs text-muted-foreground">
-                        {t.results.windowLabel}
-                      </span>
-                    </div>
-                    <Button variant="ghost"
-                      type="button"
-                      onClick={resultsViewer.open}
-                      aria-label={t.results.enlargeAria}
-                      className="block h-auto w-full cursor-zoom-in rounded-none bg-card p-0 hover:bg-card"
-                    >
-                      <img
-                        src={campaignsRecords.url}
-                        alt={t.results.screenshotAlt}
-                        width={1920}
-                        height={880}
-                        loading="lazy"
-                        className="h-auto w-full"
-                      />
-                    </Button>
-                    <figcaption className="border-t border-border px-5 py-4 text-sm leading-relaxed text-muted-foreground">
-                      {t.results.caption}
-                    </figcaption>
-                  </figure>
-                  <Button variant="ghost"
-                    type="button"
-                    onClick={resultsViewer.open}
-                    className="mt-3 inline-flex h-auto items-center gap-1.5 p-0 text-xs text-muted-foreground hover:bg-transparent hover:text-foreground"
-                  >
-                    <ZoomIn className="size-3.5" aria-hidden="true" />
-                    {t.results.enlarge}
-                  </Button>
+                  <p className="mb-3 text-xs font-medium text-muted-foreground">{t.results.windowLabel}</p>
+                  <CampaignSnapshot content={t.results.snapshot} />
+                  <p className="mt-4 text-sm italic leading-relaxed text-muted-foreground">{t.results.caption}</p>
                 </div>
 
                 <aside className="pointer-light-box min-w-0 rounded-lg border border-border bg-card p-6 sm:p-8">
@@ -295,35 +242,6 @@ function Index() {
               </div>
             </Reveal>
 
-            {isResultsOpen ? (
-              <dialog
-                ref={resultsDialog}
-                aria-modal="true"
-                aria-label={t.results.viewerAria}
-                onCancel={(event) => { event.preventDefault(); resultsViewer.close(); }}
-                onClick={(event) => { if (event.target === event.currentTarget) resultsViewer.close(); }}
-                data-closing={resultsViewer.closing}
-                className="gallery-dialog animated-viewer fixed inset-0 z-[90] flex items-center justify-center bg-ink/90 p-4 backdrop-blur-sm"
-              >
-                <div className="viewer-content relative w-full max-w-[min(96vw,1600px)]" onClick={(event) => event.stopPropagation()}>
-                  <Button variant="ghost" size="icon"
-                    type="button"
-                    onClick={resultsViewer.close}
-                    aria-label={t.results.closeViewer}
-                    className="absolute -top-12 right-0 inline-flex size-10 items-center justify-center rounded-full border border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10"
-                  >
-                    <X className="size-5" aria-hidden="true" />
-                  </Button>
-                  <img
-                    src={campaignsRecords.url}
-                    alt={t.results.screenshotAlt}
-                    width={1920}
-                    height={880}
-                    className="max-h-[85vh] w-full rounded-lg object-contain"
-                  />
-                </div>
-              </dialog>
-            ) : null}
           </div>
         </section>
 
@@ -395,15 +313,6 @@ function Index() {
               </p>
             </Reveal>
           </div>
-        </section>
-
-        {/* STATEMENT */}
-        <section className="statement-line border-t border-border">
-          <Reveal className="mx-auto max-w-6xl px-5 py-24 text-center md:px-8 md:py-32">
-            <h2 className="font-sans font-semibold leading-tight">
-              {t.statement.prefix}<span className="font-accent font-normal italic">{t.statement.accent}</span>{t.statement.suffix}<span className="text-link">.</span>
-            </h2>
-          </Reveal>
         </section>
 
         <Contact />

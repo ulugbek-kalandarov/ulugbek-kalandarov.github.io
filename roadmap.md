@@ -38,6 +38,7 @@
 
 # High-end visual additions
 - [x] Add theme-aware hero and contact background images with readable overlays
-- [x] Add localized How I Scale steps and marketing statement
+- [x] Add localized How I Scale steps
 - [x] Add the Results fluted-glass band and glass contact form
+- [x] Replace the Results screenshot with a localized Campaign Snapshot card and remove the marketing statement
 - [x] Verify desktop/mobile, both themes, all languages, loading behavior and reduced motion

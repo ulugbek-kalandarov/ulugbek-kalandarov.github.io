@@ -15,6 +15,17 @@ export function useReducedMotion() {
   return reduced;
 }
 
+export function formatCountValue(value: string, current: number) {
+  const match = value.match(/[\d,]+(?:\.\d+)?/);
+  if (!match) return value;
+  const numericText = match[0];
+  const decimals = numericText.split(".")[1]?.length ?? 0;
+  const formatted = numericText.includes(",")
+    ? current.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+    : current.toFixed(decimals);
+  return value.replace(numericText, formatted);
+}
+
 export function CountUp({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
@@ -27,11 +38,10 @@ export function CountUp({ value }: { value: string }) {
       return;
     }
     if (started.current) return;
-    const match = value.match(/([\d.]+)/);
+    const match = value.match(/[\d,]+(?:\.\d+)?/);
     if (!match) return;
-    const number = Number(match[0]);
-    const decimals = match[0].split(".")[1]?.length ?? 0;
-    const format = (n: number) => value.replace(match[0], n.toFixed(decimals));
+    const number = Number(match[0].replaceAll(",", ""));
+    const format = (n: number) => formatCountValue(value, n);
     setDisplay(format(0));
     let frame = 0;
     const observer = new IntersectionObserver(([entry]) => {
